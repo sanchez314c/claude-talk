@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Porcupine keyword files (contain API keys baked in)
+*.ppn
+
+# Environment
+.env
+.venv/
+env/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temp/Cache
+*.tmp
+.cache/
+coverage/
+
+# Archives & Legacy
+archive/
+legacy/
+*.zip
+*.tar.gz
+
+# Backup files
+*.backup.*

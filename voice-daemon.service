@@ -1,0 +1,29 @@
+[Unit]
+Description=Claude Talk — Voice-to-Text for Claude Code
+Documentation=https://github.com/sanchez314c/claude-talk
+After=graphical-session.target pipewire.service pipewire-pulse.service
+Requires=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.claude-talk/voice-daemon-service.sh
+Restart=on-failure
+RestartSec=5
+Environment=HOME=%h
+Environment=PATH=%h/miniconda3/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=LANG=en_US.UTF-8
+
+# Inherit graphical session environment (DISPLAY, XAUTHORITY, DBUS, PulseAudio)
+ImportCredential=*
+
+# Resource limits
+Nice=10
+LimitNOFILE=4096
+
+# Logging
+StandardOutput=append:/tmp/voice-daemon.log
+StandardError=append:/tmp/voice-daemon.log
+SyslogIdentifier=voice-daemon
+
+[Install]
+WantedBy=graphical-session.target
