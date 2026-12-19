@@ -45,3 +45,6 @@ legacy/
 
 # Backup files
 *.backup.*
+.env.*
+!.env.example
+node_modules/
